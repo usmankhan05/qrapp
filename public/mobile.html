@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Send Text</title>
+</head>
+<body>
+  <h2>Paste your text below</h2>
+  <textarea id="text" rows="5" cols="30"></textarea><br>
+  <button onclick="sendText()">Send</button>
+
+  <script>
+    function sendText() {
+      fetch('/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: document.getElementById('text').value })
+      }).then(() => alert('Text sent!'));
+    }
+  </script>
+</body>
+</html>
